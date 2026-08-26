@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aster & Row — Customer Support</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand" id="brand-logo">
+        <span class="brand-name">Aster &amp; Row</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="/shop" class="nav-link">Shop</a></li>
+          <li class="nav-item"><a href="/about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="/support" class="nav-link" aria-current="page">Support</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-pressed="false"
+          aria-label="Toggle light and dark theme"
+        >
+          <span class="theme-toggle-label">Theme</span>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-nav-toggle"
+          id="mobile-nav-toggle"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="Open navigation menu"
+        >
+          <span class="mobile-nav-toggle-label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="support-main" id="main-content">
+
+    <section class="support-intro" id="support-intro" aria-labelledby="support-heading">
+      <h1 id="support-heading">How can we help?</h1>
+      <p class="support-subtext">
+        Ask a question below and our support assistant will help you find an answer, or connect you with our team.
+      </p>
+    </section>
+
+    <section class="chat-section" id="chat-section" aria-label="Customer support chat">
+
+      <div
+        class="chat-log"
+        id="chat-log"
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions"
+        aria-label="Support conversation"
+      >
+
+        <p class="chat-empty-state" id="chat-empty-state" hidden>
+          No messages yet. Ask a question to get started.
+        </p>
+        
+
+      </div>
+
+      <div
+        class="chat-loading-indicator"
+        id="chat-loading-indicator"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <span class="chat-loading-label">Support agent is typing…</span>
+      </div>
+
+      <div
+        class="chat-live-region"
+        id="chat-live-region"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+
+      <section class="quick-questions" id="quick-questions" aria-label="Quick questions">
+        <h2 class="quick-questions-heading" id="quick-questions-heading">Quick questions</h2>
+        <ul class="quick-questions-list">
+          <li>
+            <button type="button" class="quick-question-btn" id="quick-question-order" data-question="order-status">
+              Where is my order?
+            </button>
+          </li>
+          <li>
+            <button type="button" class="quick-question-btn" id="quick-question-returns" data-question="return-policy">
+              What's your return policy?
+            </button>
+          </li>
+          <li>
+            <button type="button" class="quick-question-btn" id="quick-question-shipping-canada" data-question="shipping-canada">
+              Shipping to Canada?
+            </button>
+          </li>
+          <li>
+            <button type="button" class="quick-question-btn" id="quick-question-warranty" data-question="warranty-info">
+              Warranty information
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <form class="chat-input-form" id="chat-input-form" aria-label="Send a message">
+        <div class="chat-input-row">
+          <label for="chat-input" class="visually-hidden">Type your message</label>
+          <textarea
+            id="chat-input"
+            name="chat-input"
+            class="chat-input"
+            placeholder="Type your question here…"
+            rows="1"
+            aria-describedby="chat-input-help"
+          ></textarea>
+
+          <button
+            type="submit"
+            class="chat-send-btn"
+            id="chat-send-btn"
+          >
+            <span class="chat-send-btn-label">Send</span>
+          </button>
+        </div>
+
+        <p id="chat-input-help" class="chat-input-help visually-hidden">
+          Press send to submit your message to support.
+        </p>
+
+        <div class="chat-input-actions">
+          <button
+            type="button"
+            class="chat-new-conversation-btn"
+            id="chat-new-conversation-btn"
+          >
+            New conversation
+          </button>
+        </div>
+      </form>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand" id="footer-brand">
+        <span class="brand-name">Aster &amp; Row</span>
+      </div>
+
+      <div class="footer-support-info" id="footer-support-info">
+        <p>Need more help? Contact our support team for assistance.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <ul class="footer-nav-list">
+          <li><a href="/shop" class="footer-nav-link">Shop</a></li>
+          <li><a href="/about" class="footer-nav-link">About</a></li>
+          <li><a href="/support" class="footer-nav-link">Support</a></li>
+        </ul>
+      </nav>
+
+      <p class="footer-copyright" id="footer-copyright">
+        &copy; Aster &amp; Row
+      </p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

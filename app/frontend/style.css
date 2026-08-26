@@ -1,0 +1,748 @@
+/* ==========================================================================
+   Aster & Row — Customer Support Stylesheet
+   Mobile-first, responsive, light/dark theme via CSS custom properties.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. CSS Custom Properties (Theme Tokens)
+   ========================================================================== */
+
+html {
+
+  /* Light theme (default) */
+
+  --color-bg: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eeeeeb;
+
+  --color-border: #d8d8d2;
+  --color-border-strong: #b8b8b0;
+
+  --color-text: #171717;
+  --color-text-muted: #626262;
+  --color-text-inverse: #ffffff;
+
+  --color-brand: #171717;
+  --color-brand-strong: #000000;
+  --color-accent: #444444;
+
+  --color-agent-bubble: #eeeeeb;
+  --color-agent-text: #171717;
+
+  --color-user-bubble: #171717;
+  --color-user-text: #ffffff;
+
+  --color-focus-ring: #555555;
+  --color-danger: #b42318;
+
+  --font-family-base:
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  --touch-target: 44px;
+
+  --transition-fast: 150ms ease;
+  --transition-base: 220ms ease;
+
+  --max-content-width: 1120px;
+  --max-chat-width: 900px;
+
+  color-scheme: light;
+}
+
+
+html[data-theme="dark"] {
+
+  /* Dark theme */
+
+  --color-bg: #101010;
+  --color-surface: #181818;
+  --color-surface-alt: #222222;
+
+  --color-border: #353535;
+  --color-border-strong: #505050;
+
+  --color-text: #f5f5f5;
+  --color-text-muted: #b5b5b5;
+  --color-text-inverse: #101010;
+
+  --color-brand: #ffffff;
+  --color-brand-strong: #ffffff;
+  --color-accent: #d0d0d0;
+
+  --color-agent-bubble: #222222;
+  --color-agent-text: #f5f5f5;
+
+  --color-user-bubble: #f5f5f5;
+  --color-user-text: #101010;
+
+  --color-focus-ring: #ffffff;
+  --color-danger: #ff6b6b;
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   2. Reset & Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-width: 320px;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Utility: visually hide content while keeping it accessible */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus visibility */
+a:focus-visible,
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   3. Header
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.brand-name {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--color-brand);
+}
+
+/* Primary navigation: hidden by default on mobile, shown via [data-open] set by JS later */
+.main-nav {
+  display: none;
+  order: 3;
+  flex-basis: 100%;
+}
+
+.main-nav.is-open {
+  display: block;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-sm);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: var(--space-sm) var(--space-xs);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-link:hover {
+  background-color: var(--color-surface-alt);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--color-brand);
+  font-weight: 600;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.theme-toggle,
+.mobile-nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  font-size: 0.85rem;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.theme-toggle:hover,
+.mobile-nav-toggle:hover {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-border-strong);
+}
+
+/* ==========================================================================
+   4. Support Introduction
+   ========================================================================== */
+
+.support-main {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md) var(--space-2xl);
+}
+
+.support-intro {
+  max-width: var(--max-chat-width);
+  margin: 0 auto;
+  text-align: center;
+  padding: var(--space-lg) 0 var(--space-xl);
+}
+
+.support-intro h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-sm);
+  letter-spacing: -0.01em;
+}
+
+.support-subtext {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   5. Chat Interface
+   ========================================================================== */
+
+.chat-section {
+  max-width: var(--max-chat-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+
+  padding: 0.5rem 0;
+
+  min-height: 0;
+  max-height: none;
+
+  overflow: visible;
+}
+
+.chat-empty-state {
+  margin: auto;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.chat-message {
+  max-width: 78%;
+  padding: 1rem 1.15rem;
+
+  border-radius: 12px;
+
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.chat-message-author {
+  margin: 0 0 var(--space-xs);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.chat-message-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+/* Markdown content inside agent messages */
+
+.chat-message-text h2,
+.chat-message-text h3,
+.chat-message-text h4 {
+  margin: 0.75rem 0 0.4rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.chat-message-text h2 {
+  font-size: 1.1rem;
+}
+
+.chat-message-text h3 {
+  font-size: 1rem;
+}
+
+.chat-message-text h4 {
+  font-size: 0.95rem;
+}
+
+.chat-message-text p {
+  margin: 0.5rem 0;
+}
+
+.chat-message-text p:first-child {
+  margin-top: 0;
+}
+
+.chat-message-text p:last-child {
+  margin-bottom: 0;
+}
+
+.chat-message-text ul {
+  margin: 0.75rem 0;
+  padding-left: 1.4rem;
+  list-style: disc;
+}
+
+.chat-message-text li {
+  margin: 0.45rem 0;
+}
+
+.chat-message-text strong {
+  font-weight: 600;
+}
+.chat-message-text h4 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.chat-message-text h4:first-child {
+  margin-top: 0;
+}
+.chat-message--agent {
+  align-self: flex-start;
+  background-color: var(--color-agent-bubble);
+  color: var(--color-agent-text);
+  border: 1px solid var(--color-border);
+  border-bottom-left-radius: var(--radius-sm);
+}
+
+.chat-message--user {
+  align-self: flex-end;
+  background-color: var(--color-user-bubble);
+  color: var(--color-user-text);
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+.chat-message--user .chat-message-author {
+  color: var(--color-user-text);
+  opacity: 0.75;
+}
+
+.chat-loading-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0 var(--space-xs);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.chat-loading-indicator[hidden] {
+  display: none;
+}
+
+.chat-live-region {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* ==========================================================================
+   6. Quick Questions
+   ========================================================================== */
+
+.quick-questions {
+  padding-top: var(--space-sm);
+}
+
+.quick-questions-heading {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-sm);
+}
+
+.quick-questions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.quick-question-btn {
+  min-height: var(--touch-target);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.quick-question-btn:hover {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-border-strong);
+}
+
+.quick-question-btn:active {
+  background-color: var(--color-surface-alt);
+}
+
+/* ==========================================================================
+   7. Chat Input
+   ========================================================================== */
+
+.chat-input-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-md);
+}
+
+.chat-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-sm);
+}
+
+.chat-input {
+  flex: 1 1 auto;
+  min-height: var(--touch-target);
+  max-height: 160px;
+  resize: vertical;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  transition: border-color var(--transition-fast);
+}
+
+.chat-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.chat-input:focus {
+  border-color: var(--color-brand);
+}
+
+.chat-send-btn {
+  flex: 0 0 auto;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: var(--space-sm) var(--space-lg);
+  background-color: var(--color-brand);
+  color: var(--color-text-inverse);
+  border: 1px solid var(--color-brand);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.chat-send-btn:hover {
+  background-color: var(--color-brand-strong);
+  border-color: var(--color-brand-strong);
+}
+
+.chat-send-btn:disabled {
+  background-color: var(--color-border);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.chat-input-actions {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.chat-new-conversation-btn {
+  min-height: var(--touch-target);
+  padding: var(--space-xs) var(--space-md);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.chat-new-conversation-btn:hover {
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   8. Footer
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--color-surface-alt);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-inner {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+}
+
+.footer-brand .brand-name {
+  font-size: 1rem;
+}
+
+.footer-support-info {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.footer-support-info p {
+  margin: 0;
+}
+
+.footer-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+.footer-nav-link {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  padding: var(--space-xs);
+  transition: color var(--transition-fast);
+}
+
+.footer-nav-link:hover {
+  color: var(--color-text);
+}
+
+.footer-copyright {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ==========================================================================
+   9. Responsive Breakpoints
+   ========================================================================== */
+
+/* Larger phones */
+@media (min-width: 480px) {
+  .chat-message {
+    max-width: 75%;
+  }
+}
+
+/* Tablets */
+@media (min-width: 768px) {
+  .header-inner {
+    flex-wrap: nowrap;
+  }
+
+  .main-nav {
+    display: block;
+    order: 2;
+    flex-basis: auto;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    gap: var(--space-lg);
+    padding-top: 0;
+    border-top: none;
+    margin-top: 0;
+  }
+
+  .nav-link {
+    min-height: auto;
+    padding: var(--space-xs) var(--space-xs);
+  }
+
+  .mobile-nav-toggle {
+    display: none;
+  }
+
+  .support-intro h1 {
+    font-size: 2.1rem;
+  }
+
+  .support-subtext {
+    font-size: 1.05rem;
+  }
+
+  .chat-message {
+    max-width: 65%;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .header-inner {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .support-main {
+    padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+  }
+
+  .support-intro h1 {
+    font-size: 2.4rem;
+  }
+
+  .chat-message {
+    max-width: 78%;
+  }
+}
